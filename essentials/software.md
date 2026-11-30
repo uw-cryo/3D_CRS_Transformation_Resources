@@ -14,11 +14,13 @@ In general it's easiest to install these libraries using [conda-forge](https://c
 git clone https://github.com/uw-cryo/3D_CRS_Transformation_Resources
 cd 3D_CRS_Transformation_Resources
 pixi shell
-gdalinfo --version
+gdal --version
 ```
 ```
-GDAL 3.12.3 "Chicoutimi", released 2026/03/17
+GDAL 3.13.3 "Iowa City", released 2026/08/13
 ```
+
+The GDAL examples use the `gdal` command-line interface (e.g. `gdal raster info`, `gdal raster reproject`), which needs GDAL 3.11 or later; passing a PROJ pipeline to `gdal raster reproject` needs GDAL 3.13 or later. Some notes still use the older programs (`gdalinfo`, `gdalwarp`, `gdallocationinfo`). The GDAL [migration guide](https://gdal.org/en/stable/programs/migration_guide_to_gdal_cli.html) lists the equivalent `gdal` command for each one.
 
 ## PROJ
 

@@ -2,10 +2,10 @@
 The Washington Department of Natural Resources maintains an excellent lidar portal with subsetting of standardized DSM and DTM products, as well as download of the lidar point clouds.  See here: https://lidarportal.dnr.wa.gov/
 
 ### Combining separate lidar tiles in a vrt
-Your selected area of interest on the DNR portal may cross the boundaries of the original tiled lidar data.  So you will get multiple small DSM/DTM tiles. You can combine these in a virtual raster (vrt) using the `gdalbuildvrt` command (https://gdal.org/programs/gdalbuildvrt.html):
-`gdalbuildvrt out_raster.vrt tile1.tif tile2.tif tile3.tif`
+Your selected area of interest on the DNR portal may cross the boundaries of the original tiled lidar data.  So you will get multiple small DSM/DTM tiles. You can combine these in a virtual raster (vrt) using the `gdal raster mosaic` command (https://gdal.org/en/stable/programs/gdal_raster_mosaic.html):
+`gdal raster mosaic tile1.tif tile2.tif tile3.tif out_raster.vrt`
 
-Check with gdalinfo: `gdalinfo out_raster.vrt`
+Check with `gdal raster info out_raster.vrt`
 
 Output dimensions and geographic extent should be larger than any individual tile.
 
@@ -46,7 +46,7 @@ PROJ string:
 There are 19 different possible operations, with subtle differences (and uncertainty) depending on the NAD83 and NAVD88 definitions and offset grids used. To be more precise, we should also unambiguously define the WGS84 realization (not just "WGS84"), but there are no convenient EPSG codes for UTM projections using "WGS 84 (G1762)", so we will need to create a custom WKT CRS (see [Custom CRS](#custom-crs)).
 
 :::{warning} Check the horizontal datum step, not just the geoid
-The top-ranked operation above (Operation No. 1, still first with PROJ 9.7.1) applies **GEOID99** (`us_noaa_g1999u01.tif`) and the `NAD83(HARN) to WGS 84 (3)` Helmert transformation, with 1.05 m accuracy. The `gdalwarp` commands below use whatever operation PROJ ranks first.
+The top-ranked operation above (Operation No. 1, still first with PROJ 9.9.0) applies **GEOID99** (`us_noaa_g1999u01.tif`) and the `NAD83(HARN) to WGS 84 (3)` Helmert transformation, with 1.05 m accuracy. The `gdal raster reproject` commands below use whatever operation PROJ ranks first.
 
 WA DNR projects were flown over many years with different geoid models (for example GEOID03, GEOID09, GEOID12B or GEOID18), so check the project's report or metadata on the lidar portal. The Island County 2014 example used **GEOID09**. Here the geoid choice hardly matters: GEOID99, GEOID09 and GEOID18 agree to within 1 cm in Island County. What matters is how each operation gets from NAD83 to WGS84. For a NAVD88 height of 100 m in Island County (48.22°N, 122.69°W), with PROJ 9.7.1:
 
@@ -58,18 +58,18 @@ WA DNR projects were flown over many years with different geoid models (for exam
 
 So picking an operation only because its geoid matches can make the result worse: the GEOID09 operations treat NAD83 and WGS84 as identical and land 0.31 m above ITRF2014. Across the 19 candidates the heights span more than 0.5 m.
 
-The target `EPSG:32610+4979` uses the WGS84 {term}`ensemble`, which is only defined to about 2 m in all three axes, so PROJ can use any of these routes (see [Don't transform into the WGS84 ensemble](#ensemble-target)). For comparison with ITRF-based data such as ICESat-2, use the NAD83(2011) command below, then apply the time-dependent NAD83(2011) to ITRF2014 transformation, as in the [3DEP 10 m seamless notebook](../3dep/10m-seamless.ipynb). That notebook uses the transformation's 2010 reference epoch; pass the data's own epoch to `gdalwarp` with `-t_coord_epoch` when horizontal motion matters (NAD83 moves 1–2 cm per year against ITRF in the contiguous US). Or target a specific realization with a [custom CRS](#custom-crs).
+The target `EPSG:32610+4979` uses the WGS84 {term}`ensemble`, which is only defined to about 2 m in all three axes, so PROJ can use any of these routes (see [Don't transform into the WGS84 ensemble](#ensemble-target)). For comparison with ITRF-based data such as ICESat-2, use the NAD83(2011) command below, then apply the time-dependent NAD83(2011) to ITRF2014 transformation, as in the [3DEP 10 m seamless notebook](../3dep/10m-seamless.ipynb). That notebook uses the transformation's 2010 reference epoch; pass the data's own epoch to `gdal raster reproject` with `--to DST_COORDINATE_EPOCH=<epoch>` when horizontal motion matters (NAD83 moves 1–2 cm per year against ITRF in the contiguous US). Or target a specific realization with a [custom CRS](#custom-crs).
 :::
 
-Sample gdalwarp command to transform sample WA DNR LiDAR product for Island County, WA, with output CRS of:
+Sample `gdal raster reproject` command to transform sample WA DNR LiDAR product for Island County, WA, with output CRS of:
 
 #### WGS84 UTM 10N with height in meters above the WGS84 ellipsoid, and output posting of 1 m:
 
-`gdalwarp -s_srs EPSG:2926+6360 -t_srs EPSG:32610+4979 -tr 1.0 1.0 -r cubic -dstnodata -9999 -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER island_2014_dsm_13.tif island_2014_dsm_13_UTM10N_wgs84.tif`
+`gdal raster reproject -s EPSG:2926+6360 -d EPSG:32610+4979 --resolution 1.0,1.0 -r cubic --output-nodata -9999 --co COMPRESS=LZW,TILED=YES,BIGTIFF=IF_SAFER island_2014_dsm_13.tif island_2014_dsm_13_UTM10N_wgs84.tif`
 
 #### NAD83(2011) UTM 10N with height in meters above the NAD83(2011) ellipsoid, and output posting of 1 m
-`gdalwarp -s_srs EPSG:2926+6360 -t_srs EPSG:6339+6319 -tr 1.0 1.0 -r cubic -dstnodata -9999 -co COMPRESS=LZW -co TILED=YES -co BIGTIFF=IF_SAFER island_2014_dsm_13.tif island_2014_dsm_13_UTM10N_nad83_2011.tif`
+`gdal raster reproject -s EPSG:2926+6360 -d EPSG:6339+6319 --resolution 1.0,1.0 -r cubic --output-nodata -9999 --co COMPRESS=LZW,TILED=YES,BIGTIFF=IF_SAFER island_2014_dsm_13.tif island_2014_dsm_13_UTM10N_nad83_2011.tif`
 
-Check output CRS with gdalinfo: `gdalinfo island_2014_dsm_13_UTM10N_nad83_2011.tif`
+Check output CRS with `gdal raster info island_2014_dsm_13_UTM10N_nad83_2011.tif`
 
 Should have the horizontal CRS and a vertical CRS defined with units of meters.

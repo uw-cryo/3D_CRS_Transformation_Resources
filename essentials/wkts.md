@@ -268,10 +268,10 @@ You can write such a CRS yourself by editing the WKT2 of the closest EPSG defini
 
 Complete examples are in the [3dep](https://github.com/uw-cryo/3D_CRS_Transformation_Resources/tree/main/3dep) folder, for instance [UTM_10N_WGS84_G2139_3D.wkt](../3dep/UTM_10N_WGS84_G2139_3D.wkt) and its 2D counterpart [UTM_10N_WGS84_G2139_2D.wkt](../3dep/UTM_10N_WGS84_G2139_2D.wkt).
 
-GDAL accepts the file name directly, and PROJ tools take the text:
+GDAL accepts the file name directly. `projinfo` takes the file name with an `@` in front, and other PROJ tools take the text:
 
 ```bash
-gdalsrsinfo UTM_10N_WGS84_G2139_3D.wkt
+projinfo @UTM_10N_WGS84_G2139_3D.wkt
 projinfo -s EPSG:7912 -t "$(cat UTM_10N_WGS84_G2139_3D.wkt)" -o PROJ --hide-ballpark
 gdal raster reproject -d UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
 ```

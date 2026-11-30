@@ -20,7 +20,7 @@ gdal --version
 GDAL 3.13.3 "Iowa City", released 2026/08/13
 ```
 
-The GDAL examples use the `gdal` command-line interface (e.g. `gdal raster info`, `gdal raster reproject`), which needs GDAL 3.11 or later; passing a PROJ pipeline to `gdal raster reproject` needs GDAL 3.13 or later. Some notes still use the older programs (`gdalinfo`, `gdalwarp`, `gdallocationinfo`). The GDAL [migration guide](https://gdal.org/en/stable/programs/migration_guide_to_gdal_cli.html) lists the equivalent `gdal` command for each one.
+The GDAL examples use the `gdal` command-line interface (e.g. `gdal raster info`, `gdal raster reproject`), which needs GDAL 3.11 or later; passing a PROJ pipeline to `gdal raster reproject` needs GDAL 3.13 or later. For commands written for the older programs (`gdalinfo`, `gdalwarp`, `gdallocationinfo`), the GDAL [migration guide](https://gdal.org/en/stable/programs/migration_guide_to_gdal_cli.html) lists the equivalent `gdal` command.
 
 ## PROJ
 

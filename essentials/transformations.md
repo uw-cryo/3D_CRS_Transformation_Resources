@@ -89,6 +89,8 @@ echo "33.637 -84.428 250 2009.975" | cs2cs -d 7 EPSG:6318+5703 EPSG:9754
 
 Rows 1 and 4 go to specific realizations, ITRF2014 and WGS 84 (G2139). They agree to better than 1 mm, so either one is the reference for this point. The two ensemble rows differ from row 1 by 1.4 cm and 1.37 m in height (and 0.2 m and 0.9 m horizontally). The only difference between those two rows is the input CRS. The small error in row 2 is a coincidence: PROJ's route uses GEOID99 and an older NAD83(HARN) to WGS 84 shift, which in Atlanta happens to give nearly the same height as row 1. In the [WA DNR lidar example](../lidar/readme.md), similar ensemble routes are 0.3 m off.
 
+In [groundcontrol](https://github.com/uw-cryo/groundcontrol), `crs.get_transformer` raises an error for a pair with the WGS84 ensemble on one side and a specific realization or frame, such as NAD83(2011) or ITRF2014, on the other. From `EPSG:6318+5703` to `EPSG:4979`, for example, it raises a `ValueError`.
+
 (choose-target)=
 ## Choose a specific realization
 
@@ -112,3 +114,5 @@ projinfo -s <input CRS> -t <target CRS> \
 ```
 
 The bounding box of your data limits the list to operations whose area of use intersects it. Each line gives an operation, its accuracy and its area of use. PROJ uses the first operation if its grids are available. If they are not, PROJ uses the next one, so install the grids or set `PROJ_NETWORK=ON`. Be suspicious if the first operation says `noop` (nothing is changed) or reports an accuracy of 1 m or more, or if no operation is found: with `--hide-ballpark`, that means PROJ only has a ballpark transformation for this pair.
+
+groundcontrol's `crs.get_transformer` uses the first available operation for the pair and logs its description and stated accuracy. It raises an error when PROJ has only a ballpark transformation, but it does not check for `noop` or for an accuracy of 1 m or more, so run `projinfo` as above for a pair you have not checked before.

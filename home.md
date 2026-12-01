@@ -16,6 +16,10 @@ Notes and code to understand and successfully perform accurate 3D coordinate ref
 
 This guide focuses on *practical examples* of using open source software to perform coordinate transforms necessary to compare elevation measurements collected over time by different sensors. It does not delve into much theory, but does provide links to more thorough references. If you're interested in more history and theory, we recommend the National Geodetic Survey's short [video series on geodetic datums](https://geodesy.noaa.gov/corbin/class_description/NGS_Video_Library.shtml), the datums chapters of the open textbook [*Lost Without It*](https://usq.pressbooks.pub/gpsandgnss/chapter/in-the-beginning/), and the further reading in the [Appendix](appendix.md).
 
+## Applying these recipes in Python
+
+[groundcontrol](https://github.com/uw-cryo/groundcontrol), also from UW-Cryo, is a Python package that applies these recipes. It fetches survey control points for an area, transforms them into a DEM's 3D CRS, and reports the DEM's vertical accuracy against them. This guide explains each step with worked examples, and groundcontrol runs the steps in code. Pages that cover a step groundcontrol runs name the function or document that does it.
+
 ## Learning goals
 
 1. Understand this fantastic cartoon :)

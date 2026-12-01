@@ -276,6 +276,8 @@ projinfo -s EPSG:7912 -t "$(cat UTM_10N_WGS84_G2139_3D.wkt)" -o PROJ --hide-ball
 gdal raster reproject -d UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
 ```
 
+In Python, pyproj can build the same CRS without editing WKT. [groundcontrol](https://github.com/uw-cryo/groundcontrol) does this in `geodesy.build_utm_realization_3d`: `geodesy.build_utm_g2139_3d(32610)` returns UTM zone 10N on WGS 84 (G2139) with ellipsoidal heights, and gives the same coordinates as `UTM_10N_WGS84_G2139_3D.wkt`. `build_utm_itrf2014_3d`, `build_utm_itrf2020_3d` and the other `build_utm_*` functions do the same for other realizations. On the command line, `groundcontrol-assess` takes `--vdatum ellipsoid:<realization>` (for example `ellipsoid:g2139`) for a DEM whose heights are above that realization's ellipsoid.
+
 (custom-crs-geotiff)=
 ### Saving a custom CRS in a GeoTIFF
 

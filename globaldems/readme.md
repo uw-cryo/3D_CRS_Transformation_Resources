@@ -106,6 +106,8 @@ This is extremely important when comparing data recorded using different CRS. Fo
 Static versus dynamic CRS
 :::
 
+PROJ uses the coordinate epoch when it transforms between two frames, but it does not move coordinates from one epoch to another within the same frame: from ITRF2020 at 2020.0 to ITRF2020 at 2005.0, `projinfo` gives `Null geographic offset from ITRF2020 to ITRF2020, 0 m`. For point data, [groundcontrol](https://github.com/uw-cryo/groundcontrol)'s `crs.propagate_epoch` makes that move. It uses each point's own velocity where there is one (for example MIDAS velocities for GNSS stations), and a plate-motion model such as the ITRF2020 plate motion model for the others.
+
 :::{important}
 NAD83 (2011) and WGS84 (G1762) positions can differ up to one or two meters within the continental United States b/c NAD83 is not geocentric! Read more about NAD [here](../regionaldems/readme.md).
 :::

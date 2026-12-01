@@ -50,6 +50,8 @@ This page contains a somewhat disorganized dump of notes from an impromptu commu
 
 ## Common datasets and CRS definitions
 
+groundcontrol's [vertical datum field guide](https://github.com/uw-cryo/groundcontrol/blob/main/docs/vdatum.md) lists the 3D CRS that its `--vdatum` presets assign to several of these products (3DEP, Copernicus 30 m, ArcticDEM, REMA and EarthDEM), with the reasons for each.
+
 ### Raster DEMs
 
 #### ArcticDEM/REMA/EarthDEM products from PGC

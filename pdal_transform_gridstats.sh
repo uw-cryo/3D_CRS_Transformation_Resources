@@ -116,9 +116,9 @@ pdal translate -i $laz_out_fn -o ${tif_out_fn%.*}.tif --writers.gdal.resolution=
 pdal_bands="1 2 3 4 5 6"
 pdal_stats="min max mean idw count stddev"
 #Extract individual statistics 
-parallel --delay 1 --link -v "gdal raster select --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
+parallel --delay 1 --link -v "gdal raster select --overwrite --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
 #If SRS is not set properly by PDAL on output
-#parallel --delay 1 --link -v "gdal raster select --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif; gdal raster edit --crs EPSG:$out_crs ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
+#parallel --delay 1 --link -v "gdal raster select --overwrite --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif; gdal raster edit --crs EPSG:$out_crs ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
 
 #Shaded relief
 hs.sh ${tif_out_fn%.*}_{max,min,mean,idw}.tif 

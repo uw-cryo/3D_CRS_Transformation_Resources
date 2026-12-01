@@ -13,11 +13,11 @@ Vertical CRS for NAVD88 with units of feet is [EPSG:6360](https://spatialreferen
 `wget https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AK_NorthSlopeBorough_2018_B18/AK_NorthSlope_B7_2018/TIFF/USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif`
 
 ```
-gdalinfo -stats USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif
+gdal raster info --stats USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif
 Driver: GTiff/GeoTIFF
 Files: USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif
 Size is 501, 500
-Coordinate System is:
+Coordinate Reference System WKT:
 PROJCRS["NAD_1983_2011_StatePlane_Alaska_6_FIPS_5006_Feet",
     BASEGEOGCRS["NAD83(2011)",
         DATUM["NAD83 (National Spatial Reference System 2011)",
@@ -46,11 +46,11 @@ PROJCRS["NAD_1983_2011_StatePlane_Alaska_6_FIPS_5006_Feet",
             LENGTHUNIT["metre",1],
             ID["EPSG",8807]]],
     CS[Cartesian,2],
-        AXIS["easting",east,
+        AXIS["(E)",east,
             ORDER[1],
             LENGTHUNIT["US survey foot",0.304800609601219,
                 ID["EPSG",9003]]],
-        AXIS["northing",north,
+        AXIS["(N)",north,
             ORDER[2],
             LENGTHUNIT["US survey foot",0.304800609601219,
                 ID["EPSG",9003]]]]
@@ -58,8 +58,8 @@ Data axis to CRS axis mapping: 1,2
 Origin = (1763999.999999966705218,6251999.999999993480742)
 Pixel Size = (2.999999999986987,-2.999999999986962)
 Metadata:
-  AREA_OR_POINT=Area
   DataType=Generic
+  AREA_OR_POINT=Area
 Image Structure Metadata:
   COMPRESSION=LZW
   INTERLEAVE=BAND
@@ -72,7 +72,7 @@ Lower Right ( 1765503.000, 6250500.000) (156d56'45.74"W, 71d 5'34.98"N)
 Center      ( 1764751.500, 6251250.000) (156d57' 8.14"W, 71d 5'42.48"N)
 Band 1 Block=256x256 Type=Float32, ColorInterp=Gray
   Description = Layer_1
-  Min=17.503 Max=34.952
+  Min=17.503 Max=34.952 
   Minimum=17.503, Maximum=34.952, Mean=28.485, StdDev=3.543
   NoData Value=-3.402823e+38
   Overviews: 251x250, 126x125, 63x63, 32x32, 16x16
@@ -184,19 +184,19 @@ PROJ string:
 
 This provides ~0.02-0.03 m uncertainty, as expected. 
 
-gdalwarp does not accept `ESRI:102394+EPSG:6360`, but does accept [OGC URN string](https://docs.ogc.org/bp/07-092r3/07-092r3.pdf) (see section 7.5.2 of OGC 07-092r3) `urn:ogc:def:crs,crs:ESRI::102394,crs:EPSG::6360` :
+`gdal raster reproject` does not accept `ESRI:102394+EPSG:6360` (checked with GDAL 3.13.3), but does accept [OGC URN string](https://docs.ogc.org/bp/07-092r3/07-092r3.pdf) (see section 7.5.2 of OGC 07-092r3) `urn:ogc:def:crs,crs:ESRI::102394,crs:EPSG::6360` :
 
-`gdalwarp $gdal_opt -s_srs "urn:ogc:def:crs,crs:ESRI::102394,crs:EPSG::6360" -t_srs ~/UTM_4N_WGS84_G2139_3D.wkt USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif test.tif --debug ON `
+`gdal raster reproject --co COMPRESS=LZW --co TILED=YES -s "urn:ogc:def:crs,crs:ESRI::102394,crs:EPSG::6360" -d ~/UTM_4N_WGS84_G2139_3D.wkt --to SRC_COORDINATE_EPOCH=2010.0 --to DST_COORDINATE_EPOCH=2022.4 USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif test.tif`
 
 This appears to do all of the necessary transformations correctly, and output stats look good:
 
 ```
-gdalinfo test.tif -stats
+gdal raster info --stats test.tif
 Driver: GTiff/GeoTIFF
 Files: test.tif
        test.tif.aux.xml
 Size is 509, 508
-Coordinate System is:
+Coordinate Reference System WKT:
 PROJCRS["WGS 84 (G2139) / UTM 4N",
     BASEGEOGCRS["WGS 84 (G2139)",
         DYNAMIC[
@@ -226,14 +226,10 @@ PROJCRS["WGS 84 (G2139) / UTM 4N",
             LENGTHUNIT["metre",1],
             ID["EPSG",8807]]],
     CS[Cartesian,3],
-        AXIS["(E)",north,
-            MERIDIAN[90,
-                ANGLEUNIT["degree",0.0174532925199433]],
+        AXIS["(E)",east,
             ORDER[1],
             LENGTHUNIT["metre",1]],
         AXIS["(N)",north,
-            MERIDIAN[0,
-                ANGLEUNIT["degree",0.0174532925199433]],
             ORDER[2],
             LENGTHUNIT["metre",1]],
         AXIS["ellipsoidal height (h)",up,
@@ -242,13 +238,14 @@ PROJCRS["WGS 84 (G2139) / UTM 4N",
                 ID["EPSG",9001]]]]
 Data axis to CRS axis mapping: 1,2,3
 Coordinate epoch: 2022.4
-Origin = (573802.361719039850868,7889490.534406480379403)
+Origin = (573802.361719040782191,7889490.534406480379403)
 Pixel Size = (0.914172649211317,-0.914172649211317)
 Metadata:
   DataType=Generic
 Image Structure Metadata:
   COMPRESSION=LZW
   INTERLEAVE=BAND
+  LAYOUT=COG
 Corner Coordinates:
 Upper Left  (  573802.362, 7889490.534) (156d57'30.66"W, 71d 5'50.21"N)
 Lower Left  (  573802.362, 7889026.135) (156d57'32.22"W, 71d 5'35.23"N)
@@ -256,16 +253,15 @@ Upper Right (  574267.676, 7889490.534) (156d56'44.36"W, 71d 5'49.70"N)
 Lower Right (  574267.676, 7889026.135) (156d56'45.93"W, 71d 5'34.72"N)
 Center      (  574035.019, 7889258.335) (156d57' 8.29"W, 71d 5'42.47"N)
 Band 1 Block=256x256 Type=Float32, ColorInterp=Gray
-  Description = Layer_1
   Minimum=3.125, Maximum=8.444, Mean=6.474, StdDev=1.080
   NoData Value=-3.402823e+38
   Metadata:
     LAYER_TYPE=athematic
     SourceBandIndex=0
-    STATISTICS_MAXIMUM=8.4444904327393
-    STATISTICS_MEAN=6.4743127268158
     STATISTICS_MINIMUM=3.1249737739563
-    STATISTICS_STDDEV=1.0803329066908
+    STATISTICS_MAXIMUM=8.4444904327393
+    STATISTICS_MEAN=6.4743127272935
+    STATISTICS_STDDEV=1.0803329066492
     STATISTICS_VALID_PERCENT=96.69
 ```
 
@@ -279,12 +275,12 @@ https://proj.org/en/9.3/apps/projinfo.html
 
 Various tests with epoch specification using `EPSG:9754@2022.4` format failed
 
-### gdalwarp
-https://gdal.org/programs/gdalwarp.html#cmdoption-gdalwarp-s_coord_epoch  
+### gdal raster reproject
+https://gdal.org/en/stable/programs/gdal_raster_reproject.html  
 https://gdal.org/user/coordinate_epoch.html#support-in-utilities
 
-gdalwarp with `-s_coord_epoch 2010.0 -t_coord_epoch 2022.4` also failed (requires PROJ 9.4)
+An earlier test with `gdalwarp -s_coord_epoch 2010.0 -t_coord_epoch 2022.4` failed (it requires PROJ 9.4). With GDAL 3.13.3 and PROJ 9.9.0, the transform options `--to SRC_COORDINATE_EPOCH=2010.0 --to DST_COORDINATE_EPOCH=2022.4` in the command above work, and the output records `Coordinate epoch: 2022.4`.
 
 ### Notes from gdal-dev mailing list
 * `srs.SetCoordinateEpoch(2021.3)` https://github.com/OSGeo/gdal/blob/3a9541d19f2df52f1e66dacfa33878531a5f2c58/autotest/gcore/tiff_write.py#L9575
-* On the command line you might use: `gdal_translate in.tif out.tif -a_coord_epoch XXXX.YYY`
+* On the command line: `gdal raster edit --crs EPSG:9989@2021.3 in.tif` for a CRS with an EPSG code. For a custom CRS, pass PROJJSON `CoordinateMetadata` that holds the CRS and the epoch, `{"type": "CoordinateMetadata", "crs": <PROJJSON of the CRS>, "coordinateEpoch": 2021.3}`, as the `--crs` value; with a 3D CRS in a GeoTIFF, the epoch is written to the `.aux.xml` sidecar with the CRS.

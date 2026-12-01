@@ -19,7 +19,7 @@ You can recreate the software environment that we use to run all the examples in
 
 ```
 pixi shell
-gdalinfo --version
+gdal --version
 ```
 
 

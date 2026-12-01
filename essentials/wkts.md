@@ -268,28 +268,28 @@ You can write such a CRS yourself by editing the WKT2 of the closest EPSG defini
 
 Complete examples are in the [3dep](https://github.com/uw-cryo/3D_CRS_Transformation_Resources/tree/main/3dep) folder, for instance [UTM_10N_WGS84_G2139_3D.wkt](../3dep/UTM_10N_WGS84_G2139_3D.wkt) and its 2D counterpart [UTM_10N_WGS84_G2139_2D.wkt](../3dep/UTM_10N_WGS84_G2139_2D.wkt).
 
-GDAL accepts the file name directly, and PROJ tools take the text:
+GDAL accepts the file name directly. `projinfo` takes the file name with an `@` in front, and other PROJ tools take the text:
 
 ```bash
-gdalsrsinfo UTM_10N_WGS84_G2139_3D.wkt
+projinfo @UTM_10N_WGS84_G2139_3D.wkt
 projinfo -s EPSG:7912 -t "$(cat UTM_10N_WGS84_G2139_3D.wkt)" -o PROJ --hide-ballpark
-gdalwarp -t_srs UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
+gdal raster reproject -d UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
 ```
 
 (custom-crs-geotiff)=
 ### Saving a custom CRS in a GeoTIFF
 
-GeoTIFF stores a CRS as a set of keys (GeoKeys), and those keys cannot describe a projected CRS with a third (height) axis. With GDAL 3.12.3:
+GeoTIFF stores a CRS as a set of keys (GeoKeys), and those keys cannot describe a projected CRS with a third (height) axis. With GDAL 3.13.3:
 
-* **3D projected CRS** (a custom 3D WKT, or even `EPSG:32610+4979`): GDAL writes the whole CRS to a sidecar file, `output.tif.aux.xml`, and **nothing** to the TIFF itself. This is the same for the GTiff and COG drivers, and with `-co GEOTIFF_VERSION=1.1`. If the TIFF is copied or shared without the `.aux.xml`, or opened by software that does not read it, it has no CRS at all.
+* **3D projected CRS** (a custom 3D WKT, or even `EPSG:32610+4979`): GDAL writes the whole CRS to a sidecar file, `output.tif.aux.xml`, and **nothing** to the TIFF itself. This is the same for the GTiff and COG drivers, and with `--co GEOTIFF_VERSION=1.1`. If the TIFF is copied or shared without the `.aux.xml`, or opened by software that does not read it, it has no CRS at all.
 * **2D projected CRS** (e.g. [UTM_10N_WGS84_G2139_2D.wkt](../3dep/UTM_10N_WGS84_G2139_2D.wkt)): the CRS is stored in the GeoKeys, including the WGS 84 (G2139) realization (`GeographicTypeGeoKey` 9755), and no sidecar is written.
 
 You can check which case you have by turning off GDAL's sidecar reading:
 
 ```bash
-gdalwarp -t_srs UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
-gdalinfo output.tif                       # Files: output.tif output.tif.aux.xml
-GDAL_PAM_ENABLED=NO gdalinfo output.tif   # no "Coordinate System is:" section
+gdal raster reproject -d UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
+gdal raster info output.tif                       # Files: output.tif output.tif.aux.xml
+GDAL_PAM_ENABLED=NO gdal raster info output.tif   # no "Coordinate Reference System" section
 ```
 
 ```{warning}

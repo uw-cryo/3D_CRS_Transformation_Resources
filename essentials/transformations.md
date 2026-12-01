@@ -98,7 +98,7 @@ For comparisons, transform into a specific {term}`realization` of a frame, not t
 * ITRF2020 (`EPSG:9989`) for ICESat-2 release 007;
 * WGS 84 (G2139) (`EPSG:9754`) for data in that realization, such as the post-eruption stereo DEMs in the [Mauna Loa notebook](../3dep/hawaii-mauna-loa.ipynb).
 
-EPSG codes for the other WGS84 and ITRF realizations are listed in [](#wgs_epsg) and [](#itrf_epsg). These are geographic CRSs (latitude, longitude and ellipsoidal height). For UTM coordinates on one of them, build a projected [custom CRS](#custom-crs), since EPSG has no UTM codes on ITRF2014, ITRF2020 or the WGS 84 realizations. These frames are dynamic, so also give the coordinate epoch: the fourth value of each `cs2cs` input line, or `-s_coord_epoch` and `-t_coord_epoch` in `gdalwarp`.
+EPSG codes for the other WGS84 and ITRF realizations are listed in [](#wgs_epsg) and [](#itrf_epsg). These are geographic CRSs (latitude, longitude and ellipsoidal height). For UTM coordinates on one of them, build a projected [custom CRS](#custom-crs), since EPSG has no UTM codes on ITRF2014, ITRF2020 or the WGS 84 realizations. These frames are dynamic, so also give the coordinate epoch: the fourth value of each `cs2cs` input line, or `--to SRC_COORDINATE_EPOCH=<epoch>` and `--to DST_COORDINATE_EPOCH=<epoch>` in `gdal raster reproject` (`-s_coord_epoch` and `-t_coord_epoch` in `gdalwarp`).
 
 (check-operation)=
 ## Check the operation PROJ will use

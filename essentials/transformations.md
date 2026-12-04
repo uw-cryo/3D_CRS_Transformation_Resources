@@ -92,7 +92,7 @@ Rows 1 and 4 go to specific realizations, ITRF2014 and WGS 84 (G2139). They agre
 (choose-target)=
 ## Choose a specific realization
 
-For comparisons, transform into a specific {term}`realization` of a frame, not the ensemble. PROJ then has to use a transformation into that frame, with published parameters and a stated accuracy, as in rows 1 and 4. Pick the frame of the data you are comparing against, for example:
+For comparisons, transform into a specific {term}`realization` of a frame, not the ensemble. For ITRF2008, ITRF2014, ITRF2020 and WGS 84 (G1674), (G1762) and (G2139), PROJ then has to use a transformation into that frame, with published parameters and a stated accuracy, as in rows 1 and 4. This is not the case for the older WGS 84 realizations (Transit, G730, G873 and G1150). From `EPSG:6318+5703` in Atlanta, the first operation PROJ lists into each of them uses `NAD83(HARN) to WGS 84 (3)`, the ensemble step from row 2, followed by `WGS 84 to WGS 84 (G1150)` or the matching step for the other realizations, with a stated accuracy of 3.14 m. If you need one of these older realizations as a target, [check the operation](#check-operation) first. Pick the frame of the data you are comparing against, for example:
 
 * ITRF2014 (`EPSG:7912`) for ICESat-2 releases up to 006;
 * ITRF2020 (`EPSG:9989`) for ICESat-2 release 007;

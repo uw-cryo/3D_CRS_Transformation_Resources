@@ -271,9 +271,9 @@ Note the `test.tif.aux.xml` in the `Files:` list. A GeoTIFF cannot store a 3D pr
 
 ## Epoch support
 ### projinfo
-https://proj.org/en/9.3/apps/projinfo.html  
+https://proj.org/en/stable/apps/projinfo.html  
 
-Various tests with epoch specification using `EPSG:9754@2022.4` format failed
+Earlier tests with an epoch given in the `EPSG:9754@2022.4` form failed. With PROJ 9.9.0, `projinfo -s EPSG:6318 -t EPSG:9754@2022.4` works and returns the Helmert chain from NAD83(2011) through ITRF2014 to WGS 84 (G2139).
 
 ### gdal raster reproject
 https://gdal.org/en/stable/programs/gdal_raster_reproject.html  

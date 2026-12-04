@@ -62,7 +62,7 @@ This page contains a somewhat disorganized dump of notes from an impromptu commu
     * Arctic: [ITRF2014_3413.wkt](https://github.com/ICESat2-SlideRule/sliderule/blob/cb8ead40d761c8d637397a28e7b6d53fcf1de3c4/plugins/pgc/plugin/ITRF2014_3413.wkt) from SlideRule
 
 #### Copernicus 30 m DEM
-* EPSG:9518 (WGS84 + EGM2008)
+* EPSG:9055+3855 (WGS 84 (G1150) + EGM2008 height), the realization given in ESA's documentation. OpenTopography's product page lists EPSG:4326, the WGS 84 ensemble. See the [Copernicus DEM notebook](globaldems/cop30.ipynb).
 
 ### Point clouds and altimetry
 #### 3DEP lidar

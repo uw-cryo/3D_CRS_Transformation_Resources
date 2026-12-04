@@ -5,7 +5,7 @@ USGS 3DEP uses NAD83 + NAVD88 Heights. **This is not a global system and rather 
 
 Just like WGS and ITRF, there are different, increasingly accurate "realizations" of the NAD83 datum over time:
 
-| Valid From | Realization | Epoch | 2D Geographic | 3D Geodetic | 3D Geocentric |
+| Valid From | Realization | {term}`Frame Epoch <frame epoch>` | 2D Geographic | 3D Geodetic | 3D Geocentric |
 | - | - | - | - | - | - |
 | 1986 | NAD83(1986)       | 1984.0 | 4269 |  -   |  -   |
 | 1993 | NAD83(HARN)       | 1991.0 | 4152 | 4957 | 4956 |

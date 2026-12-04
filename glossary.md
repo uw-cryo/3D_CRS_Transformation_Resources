@@ -15,7 +15,7 @@ epoch
 : a date given as a decimal year, such as 2020.0. On its own the word can mean the date the data were collected, a {term}`coordinate epoch`, a {term}`frame epoch` or a transformation's {term}`reference epoch`
 
 frame epoch
-: the epoch to which the definition of a {term}`realization` refers, written `FRAMEEPOCH[...]` in WKT for a dynamic realization (2016.0 for WGS 84 (G2139)). It is the "Epoch" column in this guide's tables of realizations. It belongs to the realization, not to the data
+: the epoch to which the definition of a {term}`realization` refers, written `FRAMEEPOCH[...]` in WKT for a dynamic realization (2016.0 for WGS 84 (G2139)). It belongs to the realization, not to the data
 
 geoid
 : best-fit irregular equipotential surface that closely approximates global mean sea level

@@ -52,7 +52,7 @@ WGS (G1762) compares to ITRF08 and ITRF2014 within 1cm Root Mean Square (RMS) ov
 :::{table} EPSG codes for various WGS84 realizations
 :label: wgs_epsg
 
-| Valid From | Realization | Epoch | 2D Geographic | 3D Geodetic | 3D Geocentric |
+| Valid From | Realization | {term}`Frame Epoch <frame epoch>` | 2D Geographic | 3D Geodetic | 3D Geocentric |
 | - | - | - | - | - | - |
 | 1997-01-29 | WGS84 (G873)  | 1997.0 | 9054 | 7659 | 7658 |
 | 2002-01-20 | WGS84 (G1150) | 2001.0 | 9055 | 7661 | 7660 |
@@ -68,7 +68,7 @@ WGS (G1762) compares to ITRF08 and ITRF2014 within 1cm Root Mean Square (RMS) ov
 :::{table} EPSG codes for various ITRF realizations
 :label: itrf_epsg
 
-| Valid From | Realization | Epoch | 2D Geographic | 3D Geodetic | 3D Geocentric |
+| Valid From | Realization | {term}`Frame Epoch <frame epoch>` | 2D Geographic | 3D Geodetic | 3D Geocentric |
 | - | - | - | - | - | - |
 | 1999-05-01 | ITRF1997 | 1997.0 | 8996 | 7908 | 4918 |
 | 2001-03-19 | ITRF2000 | 1997.0 | 8997 | 7909 | 4919 |

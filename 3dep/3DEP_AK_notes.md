@@ -8,7 +8,7 @@ https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid12b/9198/index.html
 
 Delivered in "NAD_1983_2011_StatePlane_Alaska_6_FIPS_5006_Feet" [ESRI:102394](https://spatialreference.org/ref/esri/102394/)
 
-Vertical CRS for NAVD88 with units of feet is [EPSG:6360](https://spatialreference.org/ref/epsg/6360/)
+Vertical CRS for NAVD88 with units of feet is {epsg}`6360`
 
 `wget https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AK_NorthSlopeBorough_2018_B18/AK_NorthSlope_B7_2018/TIFF/USGS_OPR_AK_NorthSlopeBorough_2018_B18_bh_NSB6_0619.tif`
 
@@ -95,19 +95,19 @@ Band 1 Block=256x256 Type=Float32, ColorInterp=Gray
 
 ### Creation
 Want to transform to match WorldView stereo DEM output. ITRF realization used by Maxar to derive camera models is unknown, but acquisition date was April 2022.  
-Output from ASP point2dem is UTM Zone 4N projection using WGS84 ellipsoid (EPSG:4326 ensemble), height above WGS84 ellipsoid (like G2139) - see [ESRI:115885](https://spatialreference.org/ref/esri/115885/)
+Output from ASP point2dem is UTM Zone 4N projection using WGS84 ellipsoid ({epsg}`4326` ensemble), height above WGS84 ellipsoid (like G2139) - see [ESRI:115885](https://spatialreference.org/ref/esri/115885/)
 To enable proper PROJ transformation (including Helmert for offset between NAD83(2011) and WGS84 ellipsoid), need well-defined WGS84 realization.  
 
-Using EPSG:32604+7912 does not work as mixing WGS84/GRS80.  
-Using EPSG:32604+7665 also does not work as mixing WGS84 Ensemble with a specific realization WGS84 (G1762)
+Using {epsg}`32604+7912` does not work as mixing WGS84/GRS80.  
+Using {epsg}`32604+7665` also does not work as mixing WGS84 Ensemble with a specific realization WGS84 (G1762)
 Using EPSG:32604+ESRI:115885 is valid, but WGS84 Ensemble uncertainty (~2.0 m) is propagated to the Compound CRS from the UTM projection definition, and the Helmert transform required to transform to NAD83(2011) is not applied, as the translation is within stated uncertainty.
 
 Had to create a custom WKT2 text file combining relevant portions of:
-* [EPSG:32604](https://spatialreference.org/ref/epsg/32604/) projection and definitions, but using well-defined WGS84 CRS (not ensemble)
+* {epsg}`32604` projection and definitions, but using well-defined WGS84 CRS (not ensemble)
 * 3D ellipsoidal CRS (lat/lon, not Cartesian) options:
-  * ITRF2014 [EPSG:7912](https://spatialreference.org/ref/epsg/7912/)
-  * WGS84 (G2139) [EPSG:9754](https://spatialreference.org/ref/epsg/9754/)
-  * WGS84 (G1762) [EPSG:7665](https://spatialreference.org/ref/epsg/7665/)
+  * {epsg}`7912`
+  * {epsg}`9754`
+  * {epsg}`7665`
 
 See files:
   * [UTM_4N_ITRF2014_3D.wkt](./UTM_4N_ITRF2014_3D.wkt)

@@ -5,19 +5,19 @@ To compare elevation data, every dataset has to end up in the same, fully specif
 (ensemble-target)=
 ## Don't transform into the WGS84 ensemble
 
-The WGS84 {term}`ensemble` (see [WKT representations of CRS](wkts.md)) is only defined to about 2 m (`ENSEMBLEACCURACY[2.0]`). PROJ therefore treats all its realizations as interchangeable within those 2 m. Every operation into the ensemble has a stated accuracy of 1 m or more, so the accuracies PROJ ranks operations by can't separate a route that comes within 1 cm of ITRF2014 from one that is 1.4 m off. `EPSG:4326`, its 3D version `EPSG:4979`, and every `WGS 84 / UTM` code such as `EPSG:32610` use this ensemble. Which operation you get then depends on which CRS your input coordinates are in, not on which operation is correct.
+The WGS84 {term}`ensemble` (see [WKT representations of CRS](wkts.md)) is only defined to about 2 m (`ENSEMBLEACCURACY[2.0]`). PROJ therefore treats all its realizations as interchangeable within those 2 m. Every operation into the ensemble has a stated accuracy of 1 m or more, so the accuracies PROJ ranks operations by can't separate a route that comes within 1 cm of ITRF2014 from one that is 1.4 m off. {epsg}`4326`, its 3D version {epsg}`4979`, and every `WGS 84 / UTM` code such as {epsg}`32610` use this ensemble. Which operation you get then depends on which CRS your input coordinates are in, not on which operation is correct.
 
 For example, take one point in Atlanta, at NAD83(2011) latitude 33.637°N, longitude 84.428°W, with a NAVD88 height of 250 m, at epoch 2009.975 (22 December 2009, the date of the SpaceNet WorldView-2 images of Atlanta), using PROJ 9.9.0. The same point can be given in two ways:
 
-* as NAD83(2011) latitude and longitude with a NAVD88 height: the compound CRS `EPSG:6318+5703`, where 6318 is NAD83(2011) 2D and 5703 is NAVD88 height;
-* as a NAD83(2011) ellipsoidal height (220.533 m): the 3D CRS `EPSG:6319`.
+* as NAD83(2011) latitude and longitude with a NAVD88 height: the compound CRS {epsg}`6318+5703`, where 6318 is NAD83(2011) 2D and 5703 is NAVD88 height;
+* as a NAD83(2011) ellipsoidal height (220.533 m): the 3D CRS {epsg}`6319`.
 
 | From | To | Operation PROJ uses (accuracy) | Ellipsoidal height |
 | - | - | - | - |
-| NAD83(2011) + NAVD88 (`EPSG:6318+5703`) | ITRF2014 3D (`EPSG:7912`) | GEOID18, then the time-dependent NAD83(2011) to ITRF2014 Helmert (0.015 m) | 219.165 m |
-| NAD83(2011) + NAVD88 (`EPSG:6318+5703`) | WGS 84 ensemble 3D (`EPSG:4979`) | NAD83(HARN) + GEOID99 + `NAD83(HARN) to WGS 84 (3)` (1.14 m) | 219.179 m |
-| NAD83(2011) 3D (`EPSG:6319`) | WGS 84 ensemble 3D (`EPSG:4979`) | `+proj=noop`, from `NAD83(2011) to WGS 84 (1)`: zero shift (2.0 m) | 220.533 m |
-| NAD83(2011) + NAVD88 (`EPSG:6318+5703`) | WGS 84 (G2139) 3D (`EPSG:9754`) | GEOID18, then NAD83(2011) to ITRF2014 and ITRF2014 to WGS 84 (G2139) (0.025 m) | 219.165 m |
+| {epsg}`6318+5703` | {epsg}`7912` | GEOID18, then the time-dependent NAD83(2011) to ITRF2014 Helmert (0.015 m) | 219.165 m |
+| {epsg}`6318+5703` | {epsg}`4979` | NAD83(HARN) + GEOID99 + `NAD83(HARN) to WGS 84 (3)` (1.14 m) | 219.179 m |
+| {epsg}`6319` | {epsg}`4979` | `+proj=noop`, from `NAD83(2011) to WGS 84 (1)`: zero shift (2.0 m) | 220.533 m |
+| {epsg}`6318+5703` | {epsg}`9754` | GEOID18, then NAD83(2011) to ITRF2014 and ITRF2014 to WGS 84 (G2139) (0.025 m) | 219.165 m |
 
 ::::{dropdown} Commands to reproduce the table
 `projinfo` shows which operation PROJ ranks first for this area. The output lines below are wrapped at each `+` step and shortened after the accuracy:
@@ -92,11 +92,11 @@ Rows 1 and 4 go to specific realizations, ITRF2014 and WGS 84 (G2139). They agre
 (choose-target)=
 ## Choose a specific realization
 
-For comparisons, transform into a specific {term}`realization` of a frame, not the ensemble. For ITRF2008, ITRF2014, ITRF2020 and WGS 84 (G1674), (G1762) and (G2139), PROJ then has to use a transformation into that frame, with published parameters and a stated accuracy, as in rows 1 and 4. This is not the case for the older WGS 84 realizations (Transit, G730, G873 and G1150). From `EPSG:6318+5703` in Atlanta, the first operation PROJ lists into each of them uses `NAD83(HARN) to WGS 84 (3)`, the ensemble step from row 2, followed by `WGS 84 to WGS 84 (G1150)` or the matching step for the other realizations, with a stated accuracy of 3.14 m. If you need one of these older realizations as a target, [check the operation](#check-operation) first. Pick the frame of the data you are comparing against, for example:
+For comparisons, transform into a specific {term}`realization` of a frame, not the ensemble. For ITRF2008, ITRF2014, ITRF2020 and WGS 84 (G1674), (G1762) and (G2139), PROJ then has to use a transformation into that frame, with published parameters and a stated accuracy, as in rows 1 and 4. This is not the case for the older WGS 84 realizations (Transit, G730, G873 and G1150). From {epsg}`6318+5703` in Atlanta, the first operation PROJ lists into each of them uses `NAD83(HARN) to WGS 84 (3)`, the ensemble step from row 2, followed by `WGS 84 to WGS 84 (G1150)` or the matching step for the other realizations, with a stated accuracy of 3.14 m. If you need one of these older realizations as a target, [check the operation](#check-operation) first. Pick the frame of the data you are comparing against, for example:
 
-* ITRF2014 (`EPSG:7912`) for ICESat-2 releases up to 006;
-* ITRF2020 (`EPSG:9989`) for ICESat-2 release 007;
-* WGS 84 (G2139) (`EPSG:9754`) for data in that realization, such as the post-eruption stereo DEMs in the [Mauna Loa notebook](../3dep/hawaii-mauna-loa.ipynb).
+* {epsg}`7912` for ICESat-2 releases up to 006;
+* {epsg}`9989` for ICESat-2 release 007;
+* {epsg}`9754` for data in WGS 84 (G2139), such as the post-eruption stereo DEMs in the [Mauna Loa notebook](../3dep/hawaii-mauna-loa.ipynb).
 
 EPSG codes for the other WGS84 and ITRF realizations are listed in [](#wgs_epsg) and [](#itrf_epsg). These are geographic CRSs (latitude, longitude and ellipsoidal height). For UTM coordinates on one of them, build a projected [custom CRS](#custom-crs), since EPSG has no UTM codes on ITRF2014, ITRF2020 or the WGS 84 realizations. These frames are dynamic, so also give the coordinate epoch: the fourth value of each `cs2cs` input line, or `--to SRC_COORDINATE_EPOCH=<epoch>` and `--to DST_COORDINATE_EPOCH=<epoch>` in `gdal raster reproject` (`-s_coord_epoch` and `-t_coord_epoch` in `gdalwarp`).
 

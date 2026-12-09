@@ -37,19 +37,19 @@ UTM is a cylindrical map projection that divides the Earth into 60 zones, each s
 * **Northern Hemisphere EPSG = prefix 326 + zone #**
 * **Southern Hemisphere EPSG = prefix 327 + zone #**
 
-To figure out a UTM Zone for any location, take the longitude, add 180°, divide by 6, and round up! For example, Seattle, WA is at (-122.3°, 47.6°), so its UTM zone is 10N (EPSG:32610).
+To figure out a UTM Zone for any location, take the longitude, add 180°, divide by 6, and round up! For example, Seattle, WA is at (-122.3°, 47.6°), so its UTM zone is 10N ({epsg}`32610`).
 
 :::{warning}
-Unfortunately all UTM EPSGs reference EPSG:4326 as the base CRS...
+Unfortunately all UTM EPSGs reference {epsg}`4326` as the base CRS...
 :::
 
 ### Polar Stereographic
 
 https://nsidc.org/data/user-resources/help-center/guide-nsidcs-polar-stereographic-projection
 
-* **Southern Hemisphere: EPSG:3976**
-* **Northern Hemisphere: EPSG:3413**
+* **Southern Hemisphere: {epsg}`3976`**
+* **Northern Hemisphere: {epsg}`3413`**
 
 :::{warning}
-Unfortunately these both reference EPSG:4326, the uncertain datum ensemble...
+Unfortunately these both reference {epsg}`4326`, the uncertain datum ensemble...
 :::

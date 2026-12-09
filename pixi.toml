@@ -12,6 +12,7 @@ build='myst build --execute --html'
 check-links='myst build --check-links'
 pdf='myst build --pdf'
 spellcheck='codespell --skip  _build,references.bib'
+epsg-codes='python plugins/epsg_codes.py'
 
 [dependencies]
 codespell = ">=2.4.2,<3"

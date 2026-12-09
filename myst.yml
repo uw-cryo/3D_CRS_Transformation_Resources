@@ -41,6 +41,8 @@ project:
     WGS: World Geodetic System
     WKT: Well-Known Text
     VRT: Virtual Raster Table
+  plugins:
+    - plugins/hover_text.mjs
   # References are per-page, not consolidated (https://github.com/jupyter-book/mystmd/issues/946)
   bibliography:
     - references.bib

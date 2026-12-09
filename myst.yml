@@ -28,6 +28,7 @@ project:
     GNSS: Global Navigation Satellite System
     GRS: Geodetic Reference System
     GTI: GDAL Tile Index
+    HARN: High Accuracy Reference Network
     ICESat-2: Ice Cloud and land Elevation Satellite-2
     ITRF: International Terrestrial Reference Frame
     LPC: LiDAR Point Cloud
@@ -35,6 +36,8 @@ project:
     NAVD: North American Vertical Datum
     NAPGD: North American-Pacific Geopotential Datum
     NATRF: North American Terrestrial Reference Frame
+    NGS: National Geodetic Survey
+    NOAA: National Oceanic and Atmospheric Administration
     NSRS: National Spatial Reference System
     PROJ: Cartographic Projections and Coordinate Transformations Library
     SRTM: Shuttle Radar Topography Mission

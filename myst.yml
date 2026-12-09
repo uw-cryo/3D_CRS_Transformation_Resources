@@ -26,6 +26,7 @@ project:
     EPSG: European Petroleum Survey Group
     GDAL: Geospatial Data Abstraction Library
     GNSS: Global Navigation Satellite System
+    GRS: Geodetic Reference System
     GTI: GDAL Tile Index
     ICESat-2: Ice Cloud and land Elevation Satellite-2
     ITRF: International Terrestrial Reference Frame

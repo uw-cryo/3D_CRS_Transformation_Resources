@@ -51,7 +51,7 @@ Line 2 identifies that this CRS uses the WGS84 {term}`ensemble`, line 16 identif
 Because the ensemble is only defined to about 2 m, don't use it as the target CRS when comparing data. See [Choosing and checking a transformation](transformations.md) for why, and for what to use instead.
 
 :::{note} Axis order
-Lines 17–22 say that EPSG:4326 lists latitude first and longitude second. Most GIS software and file formats (GeoJSON, shapefiles, GeoTIFF) instead store longitude first, as x/y. Since PROJ 6 and GDAL 3, libraries follow the order the CRS definition gives unless told otherwise, so the same coordinates can come back swapped. In pyproj, pass `always_xy=True` to `Transformer.from_crs()` to get longitude/latitude order; in the GDAL API, set `OAMS_TRADITIONAL_GIS_ORDER` on the spatial reference. The GDAL command-line tools already use the traditional GIS order.
+Lines 17–22 say that {epsg}`4326` lists latitude first and longitude second. Most GIS software and file formats (GeoJSON, shapefiles, GeoTIFF) instead store longitude first, as x/y. Since PROJ 6 and GDAL 3, libraries follow the order the CRS definition gives unless told otherwise, so the same coordinates can come back swapped. In pyproj, pass `always_xy=True` to `Transformer.from_crs()` to get longitude/latitude order; in the GDAL API, set `OAMS_TRADITIONAL_GIS_ORDER` on the spatial reference. The GDAL command-line tools already use the traditional GIS order.
 :::
 
 :::{seealso}
@@ -181,7 +181,7 @@ Lines 2-4 identify that this CRS uses a specific WGS84 {term}`realization`. Note
 
 ## Projected CRS (UTM)
 
-Projected CRSs are built on a base geographic CRS. Familiar codes like EPSG:32610 (WGS 84 / UTM zone 10N) use the WGS84 *ensemble* as their base, so they carry the same ~2 m uncertainty as EPSG:4326:
+Projected CRSs are built on a base geographic CRS. Familiar codes like {epsg}`32610` use the WGS84 *ensemble* as their base, so they carry the same ~2 m uncertainty as {epsg}`4326`:
 
 ```bash
 projinfo EPSG:32610 -o WKT2:2019
@@ -243,12 +243,12 @@ PROJCRS["WGS 84 / UTM zone 10N",
 (custom-crs)=
 ## Custom CRS
 
-EPSG codes are hugely convenient, but sometimes you'd like to represent a CRS that is not in the EPSG database. For example: UTM coordinates on a specific WGS84 {term}`realization` instead of the ensemble, with ellipsoidal heights. EPSG:32610 (above) sits on the ensemble, and compound codes such as `EPSG:32610+7912` are rejected because the 3D geographic part (ITRF2014) is not the base CRS of the projection.
+EPSG codes are hugely convenient, but sometimes you'd like to represent a CRS that is not in the EPSG database. For example: UTM coordinates on a specific WGS84 {term}`realization` instead of the ensemble, with ellipsoidal heights. {epsg}`32610` (above) sits on the ensemble, and compound codes such as {epsg}`32610+7912` are rejected because the 3D geographic part (ITRF2014) is not the base CRS of the projection.
 
 You can write such a CRS yourself by editing the WKT2 of the closest EPSG definitions:
 
 1. Start from the projected CRS, e.g. `projinfo EPSG:32610 -o WKT2:2019`.
-2. Replace its `BASEGEOGCRS` with the realization you want, e.g. WGS 84 (G2139) from `projinfo EPSG:9754 -o WKT2:2019` (3D) or `EPSG:9755` (2D).
+2. Replace its `BASEGEOGCRS` with the realization you want, e.g. WGS 84 (G2139) from `projinfo EPSG:9754 -o WKT2:2019` (3D) or {epsg}`9755` (2D).
 3. For a 3D CRS, change `CS[Cartesian,2]` to `CS[Cartesian,3]` and add an ellipsoidal height axis:
 
 ```{code} python
@@ -281,7 +281,7 @@ gdal raster reproject -d UTM_10N_WGS84_G2139_3D.wkt input.tif output.tif
 
 GeoTIFF stores a CRS as a set of keys (GeoKeys), and those keys cannot describe a projected CRS with a third (height) axis. With GDAL 3.13.3:
 
-* **3D projected CRS** (a custom 3D WKT, or even `EPSG:32610+4979`): GDAL writes the whole CRS to a sidecar file, `output.tif.aux.xml`, and **nothing** to the TIFF itself. This is the same for the GTiff and COG drivers, and with `--co GEOTIFF_VERSION=1.1`. If the TIFF is copied or shared without the `.aux.xml`, or opened by software that does not read it, it has no CRS at all.
+* **3D projected CRS** (a custom 3D WKT, or even {epsg}`32610+4979`): GDAL writes the whole CRS to a sidecar file, `output.tif.aux.xml`, and **nothing** to the TIFF itself. This is the same for the GTiff and COG drivers, and with `--co GEOTIFF_VERSION=1.1`. If the TIFF is copied or shared without the `.aux.xml`, or opened by software that does not read it, it has no CRS at all.
 * **2D projected CRS** (e.g. [UTM_10N_WGS84_G2139_2D.wkt](../3dep/UTM_10N_WGS84_G2139_2D.wkt)): the CRS is stored in the GeoKeys, including the WGS 84 (G2139) realization (`GeographicTypeGeoKey` 9755), and no sidecar is written.
 
 You can check which case you have by turning off GDAL's sidecar reading:

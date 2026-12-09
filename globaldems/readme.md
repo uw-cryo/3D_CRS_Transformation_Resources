@@ -87,11 +87,11 @@ ITRF uses a slightly different ellipsoid "GRS80" compared to WGS84.
 
 Orthometric heights are relative to the *geoid* rather than idealized {term}`ellipsoid`. So the vertical axis of a CRS related to geoid heights will often use the following EPSG codes:
 
-* **EGM96: EPSG:5773**
-* **EGM2008: EPSG:3855**
+* **EGM96: {epsg}`5773`**
+* **EGM2008: {epsg}`3855`**
 
 ## Compound CRS
-A "CompoundCRS" can combine a 2D Geographic CRS with a 1D Vertical CRS to form a 3D Geodetic CRS. For example: EPSG:9055+3855. This is handy as a way to indicate that 2D Rasters storing elevation values can instead be treated as 3D Coordinate values relative to a specific reference surface (like the geoid defined by EGM2008).
+A "CompoundCRS" can combine a 2D Geographic CRS with a 1D Vertical CRS to form a 3D Geodetic CRS. For example: {epsg}`9055+3855`. This is handy as a way to indicate that 2D Rasters storing elevation values can instead be treated as 3D Coordinate values relative to a specific reference surface (like the geoid defined by EGM2008).
 
 ## Dynamic versus Static CRS
 

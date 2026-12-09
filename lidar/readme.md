@@ -14,9 +14,9 @@ Note: To combine multiple point cloud tiles (las/laz), you can use PDAL merge co
 
 ### Coordinate system transformation
 All products are distributed using one of two default CRS: either WA State Plane North or WA State Plane South, both using the NAD83(HARN) horizontal datum and the NAVD88 vertical datum (the geoid model used varies by project; see the warning below), with all horizontal and vertical units in U.S. Survey Feet. There are historical reasons for these choices.
-* EPSG:2926 - NAD83(HARN) / Washington North (ftUS), https://spatialreference.org/ref/epsg/2926/
-* EPSG:2927 - NAD83(HARN) / Washington South (ftUS), https://spatialreference.org/ref/epsg/2927/
-* EPSG:6360 - NAVD88 height (ftUS)
+* {epsg}`2926`
+* {epsg}`2927`
+* {epsg}`6360`
 
 PROJ information about conversion to UTM Zone 10N WGS84 with height in meters above the ellipsoid, for the Island County example used below (Island County is in the Washington North zone):
 
@@ -58,7 +58,7 @@ WA DNR projects were flown over many years with different geoid models (for exam
 
 So picking an operation only because its geoid matches can make the result worse: the GEOID09 operations treat NAD83 and WGS84 as identical and land 0.31 m above ITRF2014. Across the 19 candidates the heights span more than 0.5 m.
 
-The target `EPSG:32610+4979` uses the WGS84 {term}`ensemble`, which is only defined to about 2 m in all three axes, so PROJ can use any of these routes (see [Don't transform into the WGS84 ensemble](#ensemble-target)). For comparison with ITRF-based data such as ICESat-2, use the NAD83(2011) command below, then apply the time-dependent NAD83(2011) to ITRF2014 transformation, as in the [3DEP 10 m seamless notebook](../3dep/10m-seamless.ipynb). That notebook uses the transformation's 2010 reference epoch; pass the data's own epoch to `gdal raster reproject` with `--to DST_COORDINATE_EPOCH=<epoch>` when horizontal motion matters (NAD83 moves 1–2 cm per year against ITRF in the contiguous US). Or target a specific realization with a [custom CRS](#custom-crs).
+The target {epsg}`32610+4979` uses the WGS84 {term}`ensemble`, which is only defined to about 2 m in all three axes, so PROJ can use any of these routes (see [Don't transform into the WGS84 ensemble](#ensemble-target)). For comparison with ITRF-based data such as ICESat-2, use the NAD83(2011) command below, then apply the time-dependent NAD83(2011) to ITRF2014 transformation, as in the [3DEP 10 m seamless notebook](../3dep/10m-seamless.ipynb). That notebook uses the transformation's 2010 reference epoch; pass the data's own epoch to `gdal raster reproject` with `--to DST_COORDINATE_EPOCH=<epoch>` when horizontal motion matters (NAD83 moves 1–2 cm per year against ITRF in the contiguous US). Or target a specific realization with a [custom CRS](#custom-crs).
 :::
 
 Sample `gdal raster reproject` command to transform sample WA DNR LiDAR product for Island County, WA, with output CRS of:

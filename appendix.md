@@ -53,7 +53,7 @@ This page contains a somewhat disorganized dump of notes from an impromptu commu
 ### Raster DEMs
 
 #### ArcticDEM/REMA/EarthDEM products from PGC
-* These are distributed as 2D projected CRS (EPSG:3031 or EPSG:3413), without a vertical datum definition
+* These are distributed as 2D projected CRS ({epsg}`3031` or {epsg}`3413`), without a vertical datum definition
 * Elevation values are "height above the WGS84 ellipsoid" - but no details about specific realization used by vendor (Maxar) providing source stereo imagery
 * Most of the Maxar data were acquired and delivered after 2008, so should be using more modern realizations of ITRF (2008, 2014, 2020), which are similar
 * Can likely assume ITRF2014 for most of the available DEM products
@@ -62,18 +62,18 @@ This page contains a somewhat disorganized dump of notes from an impromptu commu
     * Arctic: [ITRF2014_3413.wkt](https://github.com/ICESat2-SlideRule/sliderule/blob/cb8ead40d761c8d637397a28e7b6d53fcf1de3c4/plugins/pgc/plugin/ITRF2014_3413.wkt) from SlideRule
 
 #### Copernicus 30 m DEM
-* EPSG:9055+3855 (WGS 84 (G1150) + EGM2008 height). ESA's product handbook names the horizontal datum WGS84-G1150 but gives it the code EPSG:4326, which is the WGS 84 ensemble; OpenTopography's product page lists EPSG:4326 as well. See the [Copernicus DEM notebook](globaldems/cop30.ipynb).
+* {epsg}`9055+3855`. ESA's product handbook names the horizontal datum WGS84-G1150 but gives it the code {epsg}`4326`, which is the WGS 84 ensemble; OpenTopography's product page lists {epsg}`4326` as well. See the [Copernicus DEM notebook](globaldems/cop30.ipynb).
 
 ### Point clouds and altimetry
 #### 3DEP lidar
 * NAD83(2011) horizontal with NAVD88 vertical datum
 * Projection is Local UTM Zone
-* EPSG:6339+5703 (example for UTM Zone 10N with NAVD88 datum, see [EPSG:6339](https://epsg.io/6339))
-    * Note: this is not the same as EPSG:32610 (WGS84) or EPSG:26910 (NAD83), because we are using NAD83(2011) realization
+* {epsg}`6339+5703` (example for UTM Zone 10N with NAVD88 datum, see {epsg}`6339`)
+    * Note: this is not the same as {epsg}`32610` (WGS84) or {epsg}`26910` (NAD83), because we are using NAD83(2011) realization
 #### WA DNR
-* EPSG:2926+6360 (WA state plane N)
-* EPSG:2927+6360 (WA state plane S)
-* All units, horizontal and vertical, are US survey feet: EPSG:6360 is NAVD88 height (ftUS), while EPSG:5703 would be NAVD88 in metres. See [WA DNR LiDAR products](lidar/readme.md).
+* {epsg}`2926+6360`
+* {epsg}`2927+6360`
+* All units, horizontal and vertical, are US survey feet: {epsg}`6360` is NAVD88 height (ftUS), while {epsg}`5703` would be NAVD88 in metres. See [WA DNR LiDAR products](lidar/readme.md).
 * The geoid model used varies by project: check each project's report, and see the warning on the [WA DNR LiDAR products](lidar/readme.md) page
 
 

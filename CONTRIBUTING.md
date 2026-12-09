@@ -31,6 +31,14 @@ Develop your new content on a branch. See [MyST Docs](https://mystmd.org/guide) 
 git checkout -b newcontent
 ```
 
+### EPSG codes and acronyms
+
+In text, write an EPSG code with the `{epsg}` role: ``{epsg}`7912` `` or ``{epsg}`6318+5703` ``. The page shows `EPSG:7912` with its pyproj description on hover (`Geographic 3D CRS: ITRF2014 (3D)`) and a link to epsg.io, so the text does not need the CRS name next to the code. Leave codes in code blocks, in commands and in headings as plain text.
+
+When you add a code that no page used before, run `pixi run epsg-codes` and commit `plugins/epsg_codes.json` with the page. The build warns about any code without a description.
+
+The acronyms under `abbreviations` in `myst.yml` get their hover text on their first appearance in each section. Headings do not get it.
+
 ## Preview your changes
 
 MyST will execute notebooks and render HTML pages for the website. Be sure to fix any execution errors and preview the website in your web browser to make sure everything looks good!

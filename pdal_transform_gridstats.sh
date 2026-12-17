@@ -1,14 +1,14 @@
 #! /bin/bash
 
 #Simple script with notes on processing point clouds from WA DNR or USGS 3DEP
-#Requires PDAL, GDAL and PROJ9
+#Requires PDAL, GDAL>=3.11 and PROJ9
 #Must have CDN grids stored locally (projsync) or network access enabled
 
 #David Shean
 #November 2023
 
-#Edit script for appropraite out_crs, sample_rad_m and run as:
-#pdal_transform_gridstats.sh input.laz | tell > input_pdal.log
+#Edit script for appropriate out_crs, sample_rad_m and run as:
+#pdal_transform_gridstats.sh input.laz | tee > input_pdal.log
 
 #Print commands and exit on error
 set -e -x
@@ -22,7 +22,7 @@ laz_out_fn=${laz_fn%.*}_pdal.laz
 #May need to override if CRS is not 3D, or vertical datum not properly defined
 in_crs=""
 #in_crs="32148+5703"
-#MD Anne Arrundel county
+#MD Anne Arundel County
 #in_crs="4152+5703"
 #in_crs="26985+5703"
 
@@ -36,7 +36,7 @@ out_crs=""
 #out_crs="6339+6319"
 #UTM 18N, MD
 #out_crs="6347+6319"
-#Utqigvik, UTM 4N
+#Utqiagvik, UTM 4N
 #out_crs="6333+6319"
 #out_crs="$(cat ~/src/3D_CRS_Transformation_Resources/examples/UTM_4N_WGS84_G2139_3D.wkt)"
 
@@ -66,7 +66,7 @@ class_num=''
 
 #Preserve all fields with original precision
 #pdal_filters="--writers.las.forward=all"
-#Assuming point cloud coordiantes are in meters, preserve mm precision (improves compression)
+#Assuming point cloud coordinates are in meters, preserve mm precision (improves compression)
 pdal_filters="--writers.las.forward='header,vlr' --writers.las.scale_x=0.001 --writers.las.scale_y=0.001 --writers.las.scale_z=0.001 --writers.las.offset_x='auto' --writers.las.offset_y='auto' --writers.las.offset_z='auto'"
 
 #Thin point cloud
@@ -116,9 +116,9 @@ pdal translate -i $laz_out_fn -o ${tif_out_fn%.*}.tif --writers.gdal.resolution=
 pdal_bands="1 2 3 4 5 6"
 pdal_stats="min max mean idw count stddev"
 #Extract individual statistics 
-parallel --delay 1 --link -v "gdal_translate $gdal_opt -b {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
+parallel --delay 1 --link -v "gdal raster select --overwrite --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
 #If SRS is not set properly by PDAL on output
-#parallel --delay 1 --link -v "gdal_translate $gdal_opt -b {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif; gdal_edit.py -a_srs EPSG:$out_crs ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
+#parallel --delay 1 --link -v "gdal raster select --overwrite --band {1} ${tif_out_fn%.*}.tif ${tif_out_fn%.*}_{2}.tif; gdal raster edit --crs EPSG:$out_crs ${tif_out_fn%.*}_{2}.tif" ::: $pdal_bands ::: $pdal_stats
 
 #Shaded relief
 hs.sh ${tif_out_fn%.*}_{max,min,mean,idw}.tif 

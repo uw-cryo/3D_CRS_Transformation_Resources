@@ -1,0 +1,5 @@
+{
+  "type":"gdal_streamed_alg",
+  "command_line":"gdal raster pipeline read --input \/vsicurl\/https:\/\/opentopography.s3.sdsc.edu\/raster\/NASADEM\/NASADEM_be.vrt ! set-type --output-data-type Float32 ! reproject --input-crs EPSG:9055+5773 --output-crs EPSG:7661 --resampling bilinear --bbox -179.0001389,-56.000138900000003,179.0001389,61.000138900000003 --transform-option \"COORDINATE_OPERATION=+proj=pipeline +step +proj=axisswap +order=2,1 +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=vgridshift +grids=us_nga_egm96_15.tif +multiplier=1 +step +proj=unitconvert +xy_in=rad +xy_out=deg +step +proj=axisswap +order=2,1\"",
+  "gdal_version":"3130300"
+}

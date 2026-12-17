@@ -1,0 +1,5 @@
+{
+  "type":"gdal_streamed_alg",
+  "command_line":"gdal raster pipeline read --input \/vsicurl\/https:\/\/opentopography.s3.sdsc.edu\/raster\/SRTM_GL1\/SRTM_GL1_srtm.vrt ! set-type --output-data-type Float32 ! reproject --input-crs EPSG:9055+5773 --output-crs EPSG:7912 --resampling nearest --size 1296001,417601 --bbox -180.0001388888889,-56.000138888888891,180.0001388888889,60.000138888888891 --transform-option \"COORDINATE_OPERATION=+proj=pipeline  +step +proj=axisswap +order=2,1  +step +proj=unitconvert +xy_in=deg +xy_out=rad  +step +proj=vgridshift +grids=us_nga_egm96_15.tif +multiplier=1  +step +proj=cart +ellps=WGS84  +step +proj=helmert +x=-0.0007 +y=-0.0012 +z=0.0261 +rx=0 +ry=0 +rz=0        +s=-0.00212 +dx=-0.0001 +dy=-0.0001 +dz=0.0019 +drx=0 +dry=0 +drz=0        +ds=-0.00011 +t_epoch=2010 +convention=position_vector  +step +inv +proj=cart +ellps=GRS80  +step +proj=unitconvert +xy_in=rad +z_in=m +xy_out=deg +z_out=m  +step +proj=axisswap +order=2,1\"",
+  "gdal_version":"3130300"
+}

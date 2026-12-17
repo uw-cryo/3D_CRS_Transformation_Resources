@@ -1,5 +1,5 @@
 [workspace]
-authors = ["Scott Henderson <scottyhq@gmail.com>"]
+authors = ["Scott Henderson"]
 channels = ["conda-forge"]
 description = "Notes and code to understand and successfully perform accurate 3D coordinate reference system (CRS) transformations"
 name = "3D_CRS_Transformation_Resources"
@@ -12,19 +12,22 @@ build='myst build --execute --html'
 check-links='myst build --check-links'
 pdf='myst build --pdf'
 spellcheck='codespell --skip  _build,references.bib'
+epsg-codes='python plugins/epsg_codes.py'
 
 [dependencies]
-codespell = ">=2.4.1,<3"
-dask = ">=2025.12.0,<2026"
-gdal = ">=3.12.0,<4"
-geopandas = ">=1.1.1,<2"
-ipython = ">=9.8.0,<10"
-ipykernel = ">=7.1.0,<8"
-jupytext = ">=1.18.1,<2"
+codespell = ">=2.4.2,<3"
+dask = ">=2026.6.0,<2027"
+gdal = ">=3.13.3,<4"
+geopandas = ">=1.1.3,<2"
+ipython = ">=9.14.1,<10"
+ipykernel = ">=7.3.0,<8"
+jupytext = ">=1.19.3,<2"
 jupyterlab-myst = ">=2.6.0,<3"
-libgdal-arrow-parquet = ">=3.12.0,<4"
-matplotlib = ">=3.10.8,<4"
-mystmd = ">=1.7.1,<2"
-xarray = ">=2025.12.0,<2026"
-rioxarray = ">=0.20.0,<0.21"
+libgdal-arrow-parquet = ">=3.13.3,<4"
+matplotlib = ">=3.11.0,<4"
+mystmd = ">=1.10.1,<2"
+xarray = ">=2026.4.0,<2027"
+rioxarray = ">=0.22.0,<0.23"
+cartopy = ">=0.25.0,<0.26"
+nodejs = ">=26.3.0,<26.4"
 contextily = ">=1.7.0,<2"

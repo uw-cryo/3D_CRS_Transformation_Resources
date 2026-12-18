@@ -9,3 +9,11 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    # Wait a week after a release, and update all actions in one PR
+    # (Dependabot also updates .github/workflows/actions.lock)
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"

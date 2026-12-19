@@ -79,6 +79,7 @@ project:
       children:
         - file: vector_data/readme.md
         - file: vector_data/icesat2_geopandas.ipynb
+        - file: vector_data/gnss_plate_motion.ipynb
     - title: LiDAR
       children:
         - file: lidar/readme.md

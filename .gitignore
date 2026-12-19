@@ -1,3 +1,5 @@
+.DS_Store
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -165,3 +167,6 @@ cython_debug/
 
 # Jupyter Book (via myst) build outputs
 _build
+
+# local copies of reference papers and data
+references/

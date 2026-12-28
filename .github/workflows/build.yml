@@ -8,12 +8,29 @@ on:
       - main
 
 jobs:
+  # Fails if a `uses:` changed without re-running `gh actions-lock`,
+  # or if a locked tag no longer points at its locked commit
+  actions-lockfile:
+    name: Verify actions lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - run: gh actions-lock --verify
+
   test:
     runs-on: ubuntu-latest
+    # A backstop: a stalled install shouldn't hold the job for GitHub's 6 hours
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: prefix-dev/setup-pixi@v0.11.3
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
           cache: true
           frozen: true
